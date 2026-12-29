@@ -1,12 +1,14 @@
+from validacion_asistencia import validar_conteos
+
 PORCENTAJE_MINIMO = 75.0
 MAXIMO_INASISTENCIAS = 5
 
 
 class RegistroAsistencia:
     def __init__(self, codigo: str, asistencias: int, total_clases: int):
-        if not codigo.strip():
+        if not isinstance(codigo, str) or not codigo.strip():
             raise ValueError("El código no puede estar vacío")
-        if total_clases <= 0 or not 0 <= asistencias <= total_clases:
+        if not validar_conteos(asistencias, total_clases):
             raise ValueError("Cantidad de clases o asistencias inválida")
         self._codigo = codigo
         self._asistencias = asistencias
@@ -25,7 +27,7 @@ class RegistroAsistencia:
 
 class PoliticaPorcentaje:
     def __init__(self, minimo=PORCENTAJE_MINIMO):
-        if not 0 <= minimo <= 100:
+        if type(minimo) not in (int, float) or not 0 <= minimo <= 100:
             raise ValueError("El mínimo debe estar entre 0 y 100")
         self._minimo = minimo
 
@@ -35,8 +37,8 @@ class PoliticaPorcentaje:
 
 class PoliticaInasistencias:
     def __init__(self, maximo=MAXIMO_INASISTENCIAS):
-        if maximo < 0:
-            raise ValueError("El máximo no puede ser negativo")
+        if type(maximo) is not int or maximo < 0:
+            raise ValueError("El máximo debe ser un entero no negativo")
         self._maximo = maximo
 
     def evaluar(self, registro):
