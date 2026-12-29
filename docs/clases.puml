@@ -1,0 +1,39 @@
+@startuml
+skinparam classAttributeIconSize 0
+class RegistroAsistencia {
+  - _codigo: str
+  - _asistencias: int
+  - _total_clases: int
+  + codigo: str
+  + porcentaje(): float
+  + inasistencias(): int
+}
+class PoliticaPorcentaje <<Strategy>> {
+  - _minimo: float
+  + evaluar(registro): str
+}
+class PoliticaInasistencias <<Strategy>> {
+  - _maximo: int
+  + evaluar(registro): str
+}
+class RepositorioAsistencia <<Repository>> {
+  - _registros: dict
+  + guardar(registro): void
+  + obtener(codigo): RegistroAsistencia
+}
+class ServicioAsistencia {
+  - _repositorio
+  - _politica
+  + evaluar(codigo): str
+}
+RepositorioAsistencia "1" o-- "0..*" RegistroAsistencia
+ServicioAsistencia --> RepositorioAsistencia
+ServicioAsistencia --> PoliticaPorcentaje : alternativa
+ServicioAsistencia --> PoliticaInasistencias : alternativa
+PoliticaPorcentaje ..> RegistroAsistencia
+PoliticaInasistencias ..> RegistroAsistencia
+note bottom of ServicioAsistencia
+  Recibe cualquier politica con evaluar(registro).
+  Las dos estrategias son alternativas, no simultaneas.
+end note
+@enduml

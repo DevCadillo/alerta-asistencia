@@ -1,0 +1,15 @@
+@startuml
+actor Docente
+participant ServicioAsistencia as S
+participant RepositorioAsistencia as R
+participant PoliticaPorcentaje as P
+participant RegistroAsistencia as A
+Docente -> S : evaluar("E001")
+S -> R : obtener("E001")
+R --> S : registro
+S -> P : evaluar(registro)
+P -> A : porcentaje()
+A --> P : 60.0
+P --> S : ALERTA
+S --> Docente : ALERTA
+@enduml
