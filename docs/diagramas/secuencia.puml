@@ -1,0 +1,30 @@
+@startuml
+actor Usuario
+participant ServicioAsistencia as S
+participant RepositorioAsistencia as R
+participant PoliticaCombinada as C
+participant "Política: porcentaje o faltas" as P
+participant RegistroAsistencia as A
+Usuario -> S : evaluar(codigo)
+S -> R : obtener(codigo)
+alt registro inexistente
+  R --> S : ValueError
+  S --> Usuario : ValueError
+else registro existente
+  R --> S : registro
+  S -> C : evaluar(registro)
+  loop cada política hasta primera ALERTA
+    C -> P : evaluar(registro)
+    alt porcentaje
+      P -> A : porcentaje()
+      A --> P : porcentaje
+    else inasistencias
+      P -> A : inasistencias()
+      A --> P : faltas
+    end
+    P --> C : ALERTA o REGULAR
+  end
+  C --> S : ALERTA si alguna; si no REGULAR
+  S --> Usuario : resultado
+end
+@enduml

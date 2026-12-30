@@ -66,3 +66,20 @@ class ServicioAsistencia:
     def evaluar(self, codigo):
         registro = self._repositorio.obtener(codigo)
         return self._politica.evaluar(registro)
+
+class PoliticaCombinada:
+    def __init__(self, politicas):
+        self._politicas = tuple(politicas)
+
+        if not self._politicas:
+            raise ValueError(
+                "Se requiere al menos una política de asistencia"
+            )
+
+    def evaluar(self, registro):
+        hay_alerta = any(
+            politica.evaluar(registro) == "ALERTA"
+            for politica in self._politicas
+        )
+
+        return "ALERTA" if hay_alerta else "REGULAR"
