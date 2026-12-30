@@ -70,6 +70,10 @@ class ServicioAsistencia:
 class PoliticaCombinada:
     def __init__(self, politicas):
         self._politicas = tuple(politicas)
+        if not self._politicas:
+            raise ValueError(
+                "Se requiere al menos una política de asistencia"
+        )
 
     def evaluar(self, registro):
         for politica in self._politicas:
