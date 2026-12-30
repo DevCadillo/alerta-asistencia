@@ -1,0 +1,44 @@
+@startuml
+skinparam classAttributeIconSize 0
+class RegistroAsistencia {
+  - _codigo
+  - _asistencias
+  - _total_clases
+  + codigo
+  + porcentaje()
+  + inasistencias()
+}
+class PoliticaPorcentaje {
+  - _minimo
+  + evaluar(registro)
+}
+class PoliticaInasistencias {
+  - _maximo
+  + evaluar(registro)
+}
+class PoliticaCombinada {
+  - _politicas
+  + evaluar(registro)
+}
+class RepositorioAsistencia {
+  - _registros
+  + guardar(registro)
+  + obtener(codigo)
+}
+class ServicioAsistencia {
+  - _repositorio
+  - _politica
+  + evaluar(codigo)
+}
+note "Contrato implícito: evaluar(registro)\ndevuelve ALERTA o REGULAR.\nNo hay interfaz explícita en Python." as N
+ServicioAsistencia --> RepositorioAsistencia
+ServicioAsistencia ..> PoliticaPorcentaje : alternativa
+ServicioAsistencia ..> PoliticaInasistencias : alternativa
+ServicioAsistencia --> PoliticaCombinada : alternativa
+PoliticaCombinada o--> "0..*" PoliticaPorcentaje : puede contener
+PoliticaCombinada o--> "0..*" PoliticaInasistencias : puede contener
+RepositorioAsistencia o--> "0..*" RegistroAsistencia
+PoliticaPorcentaje ..> RegistroAsistencia
+PoliticaInasistencias ..> RegistroAsistencia
+N .. PoliticaCombinada
+@enduml
