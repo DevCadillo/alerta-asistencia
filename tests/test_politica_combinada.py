@@ -28,3 +28,7 @@ def test_evaluacion_combinada(asistencias, total, esperado):
     )
 
     assert politica.evaluar(registro) == esperado
+
+def test_rechaza_lista_vacia():
+    with pytest.raises(ValueError):
+        componente.PoliticaCombinada([])
