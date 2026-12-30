@@ -19,7 +19,7 @@ class RegistroAsistencia:
         return self._codigo
 
     def porcentaje(self):
-        return self._asistencias / self._total_clases * 100
+        return self._asistencias * 100 / self._total_clases
 
     def inasistencias(self):
         return self._total_clases - self._asistencias
